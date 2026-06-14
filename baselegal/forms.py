@@ -28,6 +28,7 @@ class BaselegalForm(forms.ModelForm):
             'version', 'distribucion_digital', 'distribucion_fisica', 'observaciones',
             'archivo_pdf'
         ]
+        
         widgets = {
             'id': forms.NumberInput(attrs={'class': 'form-control', 'style': 'color: black;', 'placeholder': 'Ej: 1050'}),
             'cod_dependencia': forms.Select(attrs={'class': 'form-control', 'style': 'color: black;'}),

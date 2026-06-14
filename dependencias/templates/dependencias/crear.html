@@ -1,0 +1,18 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load l10n %}
+
+{% block titulo %}
+    {{ titulo }}
+{% endblock titulo %}
+
+{% block contenido %}
+
+    <!-- two -->
+    <section id="two" class="wrapper style2" style="padding: 10px 0 !important;">
+        <h2 style="color:blue; text-align:center; font-weight:bold; margin-bottom: 5px;">TABLA DE DEPENDENCIAS - CREAR </h2>
+        {% include 'dependencias/formulario.html' %}
+    </section>
+
+{% endblock contenido %}

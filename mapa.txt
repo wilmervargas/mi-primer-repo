@@ -1,0 +1,29 @@
+sigedoc/
+├── manage.py
+├── sigedoc/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── apps/
+│   ├── accounts/            # Usuarios y autenticación
+│   │   ├── models.py        # Usuarios personalizado
+│   │   ├── views.py         # login, logout
+│   │   ├── urls.py
+│   │   └── templates/accounts/
+│   ├── dependencias/        # CRUD completo
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   └── templates/dependencias/
+│   ├── manuales/
+│   ├── procedimientos/
+│   ├── protocolos/
+│   ├── formularios/
+│   ├── historico/
+│   ├── baselegal/
+│   └── logs/                # logs_errores
+├── static/
+├── templates/               # base.html, dashboard.html (compartidos)
+└── db.sqlite3

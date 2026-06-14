@@ -1,0 +1,22 @@
+/* 1. Selector de Etiqueta Natural */
+body {
+    background-color: #1616b5;
+    font-family: Arial, sans-serif;
+    color: #ba2c2c;
+    margin: 20px;
+}
+
+/* 2. Selector de Clase */
+.texto-destacado {
+    color: #007bff;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* 3. Selector de ID */
+#contenedor-unico {
+    background-color: #ffffff;
+    border: 2px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+}

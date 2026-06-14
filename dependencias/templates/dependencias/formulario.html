@@ -1,0 +1,43 @@
+
+
+{% load static %}
+
+{% block contenido %}
+
+<div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="query_string" value="{{ query_string }}">
+        <div class="form-section-title">Identificación de Dependencia</div>
+        <div class="row">
+            <div class="col-6 col-12-xsmall form-group">
+                <label>Código Dependencia</label>
+                {{ formulario.cod_dependencia }}
+            </div>
+        </div>
+        <div class="row">
+            <div style="width: 800px;" class="col-12 form-group;">
+                <label>Descripción Dependencia</label>
+                {{ formulario.descripcion }}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-8 col-12-xsmall" style="width: 800px;">
+                <div class="form-section-title">NOTAS Y OBSERVACIONES</div>
+                <div class="form-group">
+                    {{ formulario.observaciones }}
+                </div>
+            </div>
+
+        <div class="btn-container">
+            <button style="background-color: #6baf4c; color: white;" type="submit" class="button special icon fa-save">Grabar Dependencia</button>
+                <a href="{% url 'listado_dependencias' %}?{{ query_string }}"
+                style="background-color: #d80606; color: white;" 
+                class="button alt icon fa-arrow-left">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+
+{% endblock contenido %}

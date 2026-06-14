@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+    {% block nav %}
+    <nav style="display: flex; justify-content: space-between; align-items: center; padding: 10px 20px;">
+      <ul class="menu-principal">
+        <li>
+          <a href="#"><i class="ph ph-package"></i> Tablas <i class="ph ph-caret-down"></i></a>
+          <ul class="submenu">
+            <li><a href="{% url 'listado_dependencias' %}"><i class="ph ph-desktop"></i>Dependencias</a></li>
+            <li><a href="{% url 'listado_procedimientos' %}"><i class="ph ph-device-mobile"></i> Procedimientos</a></li>
+            <li><a href="{% url 'listado_protocolos' %}"><i class="ph ph-device-mobile"></i> Protocolos</a></li>
+            <li><a href="{% url 'listado_formularios' %}"><i class="ph ph-device-mobile"></i> Formularios</a></li>
+            <li><a href="{% url 'listado_baselegal' %}"><i class="ph ph-device-mobile"></i> Base Legal</a></li>
+          </ul>
+        </li>
+        <li><a href=""><i class="ph ph-file-text"></i> Reportes</a></li>
+        <li><a href="{% url 'logout' %}"><i class="ph ph-lock"></i> Cerrar</a></li>
+
+        {% if user.is_superuser %}
+          <li><a href="{% url 'admin:index' %}">
+            <i class="ph ph-user-gear">
+                  {% csrf_token %} 
+            </i> Admin</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endblock nav %}
+
+    
+{% block contenido %}
+  
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Bienvenid@s al <span>Sistema Lista Maestra de Documentos (IAMPOSAD)</span></h1>
+      <p>Registro de documentos, formularios, instructivos y otras documentaciones.</p>
+    </div>
+  </section>
+
+{% endblock contenido %}

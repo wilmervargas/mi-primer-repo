@@ -1,0 +1,57 @@
+/* Estilos Generales del Formulario */
+.form-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.form-section-title {
+    border-bottom: 2px solid #3b18d6;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    color: #3b18d6;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-transform: uppercase;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+/* Estilo especial para el Total Inversión (Calculado) */
+#id_total_inversion {
+    background-color: #1a4d94 !important;
+    color: #ffffff !important;
+    font-weight: bold;
+    text-align: center;
+    border: none;
+    cursor: not-allowed;
+}
+/* Contenedor de Imagen */
+.image-preview-container {
+    border: 2px dashed #ccc;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+.preview-img {
+    max-width: 150px;
+    border-radius: 5px;
+    margin: 10px auto;
+    display: block;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+/* Botones */
+.btn-container {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+

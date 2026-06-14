@@ -1,0 +1,70 @@
+
+{% if paginator.num_pages > 1 %}
+<div class="d-flex justify-content-center">
+    <ul class="pagination">
+        {# Botón Anterior #}
+        {% if entity.has_previous %}
+            <li class="page-item d-none d-sm-block">
+                {# Usa query_string para mantener todos los parámetros #}
+                <a class="page-link" href="?page={{ entity.previous_page_number }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable">Anterior</a>
+            </li>
+        {% endif %}
+
+        {# Iteración sobre el rango de páginas #}
+        {% for page in paginator.page_range %}
+            
+            {# LÓGICA DE TRUNCAMIENTO EXISTENTE #}
+            
+            {% if forloop.last and page != entity.number and paginator.num_pages > 8 %} 
+                {% if entity.next_page_number != paginator.num_pages%}
+                <li class="page-item">|
+                    {# Usa query_string para mantener todos los parámetros #}
+                    <a class="page-link" href="?page={{ entity.number | add:1 }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable">...</a>
+                </li>
+                {% endif %}
+            <li class="page-item">
+                    {# Usa query_string para mantener todos los parámetros #}
+                    <a class="page-link" href="?page={{ paginator.num_pages }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable">{{ paginator.num_pages }}</a>
+            </li>
+            {% endif %}
+            
+            {% if page == entity.number and page > 8 %}
+            <li class="page-item">
+                {# Usa query_string para mantener todos los parámetros #}
+                <a class="page-link" href="?page={{ page | add:-1 }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable">...</a>
+            </li>    
+            {% endif %}
+            
+            {% if page < 8 or page == entity.number %}
+            <li class="page-item {% if page == entity.number %}active{% endif %}">
+                {# Usa query_string para mantener todos los parámetros #}
+                <a class="page-link" href="?page={{ page }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable">{{ page }}</a>
+            </li>
+            {% endif %}
+            
+        {% endfor %}
+
+        {# Botón Siguiente #}
+        {% if entity.has_next %}
+            <li class="page-item d-none d-sm-block">
+                {# Usa query_string para mantener todos los parámetros #}
+                <a class="page-link" href="?page={{ entity.next_page_number }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable">Siguiente</a>
+            </li>
+        {% endif %}
+    </ul>
+</div>
+
+{# Paginación móvil (ya estaba bien) #}
+<div class="d-flex justify-content-center d-sm-none">            
+    {% if entity.has_previous %}
+        <span class="page-item me-2"> 
+            <a class="page-link" href="?page={{ entity.previous_page_number }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable"></a>
+        </span>
+    {% endif %}
+    {% if entity.has_next %}
+        <span class="page-item">
+            <a class="page-link" href="?page={{ entity.next_page_number }}{% if query_string %}&{{ query_string }}{% endif %}#pagtable"></a>
+        </span>
+    {% endif %}
+</div>
+{% endif %}

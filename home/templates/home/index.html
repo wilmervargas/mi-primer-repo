@@ -1,0 +1,87 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+    {% block nav %}
+    <nav style="display: flex; justify-content: space-between; align-items: right; padding: 10px 20px;">
+      <ul class="menu-principal">
+        <li><a href="#hero">Inicio</a></li>
+        <li><a href="#features">Objetivos</a></li>
+        <li><a href="#testimonials">Descargas</a></li>
+        <li><a href="{% url 'login' %}"><i class="ph ph-house"></i> Entrar</a></li>
+      </ul>
+    </nav>
+    {% endblock nav %}
+
+  {% block contenido %}
+
+  <section id="hero">
+    <div class="hero-content">
+      <h1>Bienvenid@s al <span>Sistema Lista Maestra de Documentos (IAMPOSAD)</span></h1>
+      <p>Registro de documentos, formularios, instructivos y otras documentaciones.</p>
+      <a href="{% url 'login' %}" class="btn"><i class="ph ph-rocket"></i> Comenzar ahora</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Objetivos y Alcances</h2>
+    <div class="features-list">
+      <div class="feature-card">
+        <div class="icon"><i class="ph ph-rocket"></i></div>
+        <h3>Objetivo</h3>
+        <p>Utilizar una aplicación informática que sirva de registro maestro de los documentos, 
+          formularios e instructivos que conforman el Sistema Documental de Gestión dl Instituto 
+          Autónomo Municipal Policía de San Diego.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="ph ph-chalkboard-teacher"></i></div>
+        <h3>Alcance</h3>
+        <p>Inicia con la introducción de lso datos en la aplicación y culmina con la mpresión y 
+          archivo de los reportes generados por la aplicación. Es un sistema flexible que se adapta 
+          a las necesidades cambiantes del Instituto.</p>
+      </div>
+      <div class="feature-card">
+        <div class="icon"><i class="ph ph-scroll"></i></div>
+        <h3>Descripción</h3>
+        <p>La Lista Maestra de Documentos es una base de datos que tiene la finalidadde llevar el control
+          de la elaboración y actualzaciones que se les apliquen a los Manuales, Procedimientos, Formularios
+          y cualquier otro tipo de registro que se vinculen con este sistema.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>Descarga General de normas jurídicas</h2>
+    <div class="testimonials-list">
+      <div class="testimonial-card">
+        <div class="avatar">CN</div>
+        <div>
+          <p class="quote">"Constitución de la República Bolivariana de Venezuela 1999."</p>
+          <p class="role">Norma Rectora</p>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="avatar">RO</div>
+        <div>
+          <p class="quote">"Reglamento Orgánico del Instituto Autónomo Municipal Policía de San Diego vigente."</p>
+          <p class="role">Creación</p>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="avatar">RI</div>
+        <div>
+          <p class="quote">"Reglamento Interno del Instituto Autónomo Municipal Policía de San Diego vigente."</p>
+          <p class="role">Funcionamiento</p>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="avatar">LP</div>
+        <div>
+          <p class="quote">"Ley de Policias"</p>
+          <p class="role">Legislación VISIPOL</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock contenido %}

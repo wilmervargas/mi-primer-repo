@@ -1,0 +1,77 @@
+
+{% load static %}
+<!DOCTYPE HTML>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIGEDOC</title>
+
+  <meta name="author" content="">
+  <meta name="keywords" content="">
+  <meta name="description" content="">    
+
+  <!-- estas son las principales-->
+  <link href="{% static 'css/main.css' %}"  type="text/css" rel="stylesheet" />
+  <link href="{% static 'css/font-awesome.css' %}" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}" type="text/css"  rel="stylesheet"/>
+  <link href="{% static 'css/styles_eliminar.css' %}" type="text/css"  rel="stylesheet"/>
+  <link href="{% static 'css/styles_menues.css' %}"  type="text/css" rel="stylesheet" />
+  <link href="{% static 'css/styles_pantallas.css' %}"  type="text/css" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+</head>
+
+<body>
+
+  <header>
+      
+      <div class="logo" style="display: flex; align-items: center; gap: 15px;">
+          <img src="{% static 'img/logo.png' %}" alt="Logo">
+          <div class="logo-texto">
+              SIGEDOC <span>Sistema Lista Maestra de Documentos (IAMPOSAD)</span>
+          </div>
+      </div>
+
+      {% block nav %}
+      {% endblock nav %}
+
+  </header>
+
+  {% block contenido %}
+
+  {% endblock contenido %}
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <p class="footer-logo">SIGEDOC <span>2026</span></p>
+        <p class="footer-desc">Sistema Lista Maestra de Documentos (IAMPOSAD).</p>
+      </div>
+
+      {% if request.resolver_match.url_name == 'home' %}
+        <div class="footer-links">
+          <h4>Navegación</h4>
+          <a href="#hero">Inicio</a>
+          <a href="#features">Objetivos</a>
+          <a href="#testimonials">Descargas</a>
+          <a href="#"><i class="ph ph-house"></i> Entrar</a>
+        </div>
+      {% endif %}
+
+      <div class="footer-social">
+        <h4>Redes Sociales</h4>
+        <a href="#"><i class="ph ph-instagram-logo"></i> Instagram</a>
+        <a href="#"><i class="ph ph-youtube-logo"></i> YouTube</a>
+        <a href="#"><i class="ph ph-whatsapp-logo"></i> WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 - Desarrollado por Esp. Wilmer Vargas y TSU Carmen Medina (IAMPOSAD).</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
